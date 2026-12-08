@@ -40,10 +40,31 @@ const COLUMNS: { heading: string; links: InternalLink[] }[] = [
 ]
 
 const SOCIALS = [
-  { label: 'Instagram', href: 'https://www.instagram.com/' },
-  { label: 'YouTube', href: 'https://www.youtube.com/' },
-  { label: 'Facebook', href: 'https://www.facebook.com/' },
-  { label: 'X', href: 'https://x.com/' },
+  {
+    label: 'Email',
+    detail: 'pondytripora@gmail.com',
+    href: 'mailto:pondytripora@gmail.com',
+  },
+  {
+    label: 'Instagram',
+    detail: '@pondytripora',
+    href: 'https://www.instagram.com/pondytripora/',
+  },
+  {
+    label: 'Facebook',
+    detail: 'Pondy Tripora Hub',
+    href: 'https://www.facebook.com/PondyTriporahubHub',
+  },
+  {
+    label: 'Threads',
+    detail: '@pondytripora',
+    href: 'https://www.threads.net/@pondytripora',
+  },
+  {
+    label: 'WhatsApp',
+    detail: '8190935782',
+    href: 'https://wa.me/918190935782',
+  },
 ]
 
 const headingClass = 'text-[15px] font-semibold text-white md:text-base'
@@ -103,8 +124,14 @@ export function Footer() {
                 <ul className="mt-5 space-y-3">
                   {SOCIALS.map((s) => (
                     <li key={s.label}>
-                      <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        {s.label}
+                      <a
+                        href={s.href}
+                        target={s.href.startsWith('mailto:') ? undefined : '_blank'}
+                        rel={s.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                        className={`${linkClass} block`}
+                      >
+                        <span className="block text-white/85">{s.label}</span>
+                        <span className="mt-0.5 block text-[13px] text-white/45">{s.detail}</span>
                       </a>
                     </li>
                   ))}
